@@ -833,6 +833,10 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 .hwel{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#d6efec;font-size:14px;font-weight:700;margin-bottom:20px}
 .hwel svg{width:16px;height:16px;flex:none;color:#9fe0d8}
 
+.qsec{background:transparent;color:inherit;padding-block:clamp(40px,5vw,72px) clamp(16px,3vw,32px)}
+.qsec .qgrid{background:var(--band);color:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);box-shadow:0 24px 60px -30px rgba(15,37,64,.5)}
+@media(max-width:760px){.qsec .qgrid{width:auto;margin-inline:12px;border-radius:22px}}
+
 :root{--c1:light-dark(#0f2a4a,#9cc3f0);--c3:light-dark(#9aa9bb,#6f8199)}
 </style>
 </head>
@@ -2919,16 +2923,10 @@ function home(){
   </div></section>
 
 
-  <section class="band csec2"><div class="wrap">
-    <div class="hsh"><span class="kicker">Majors people often confuse</span><h2>Similar names, very different degrees</h2><p>Some majors sound alike but lead to different classes and careers. Pick a pair to see how they really differ.</p></div>
-    <div class="ctabs" role="tablist">${PAIRS.map((p,i)=>`<button role="tab" class="ctab${st.pair===i?" on":""}" data-cpair="${i}" aria-selected="${st.pair===i}">${M[p.a].name} <em>vs</em> ${M[p.b].name}</button>`).join("")}</div>
-    <div id="cpanel">${pairPanel()}</div>
-  </div></section>
-
   <section class="band qsec"><div class="wrap qgrid">
     <div><span class="kicker light">Find your fit</span><h2>Not sure what suits you?</h2>
       <p class="qlead">Take the Find Your Fit quiz. Answer short questions about yourself, and FindMyMajor will suggest university majors that match your answers, then explain why each one might suit you.</p>
-      <div class="qmeta"><span>${I.clock} About 4 minutes</span><span>${I.quiz} ${QUIZ.length+2} questions</span></div>
+      <div class="qmeta"><span>${I.quiz} ${QUIZ.length+2} questions</span></div>
       <a class="btn big qbtn" href="#quiz">Start the quiz ${I.arrow}</a></div>
     <div class="qask"><p>You'll answer questions about</p><ol>
       <li><b>Your interests</b><span>What you enjoy outside school</span></li>
@@ -2936,7 +2934,7 @@ function home(){
       <li><b>Your strengths</b><span>What you're naturally good at</span></li>
       <li><b>Activities you enjoy</b><span>The kind of work that feels satisfying</span></li>
       <li><b>How you like to work</b><span>With people, technology, ideas or your hands</span></li></ol>
-      <p class="qnote">If you're in the Kuwaiti education system, you can also choose your high school section (scientific or literary) so suggestions match the majors you can apply to.</p></div>
+      <p class="qnote">If you study at a school in Kuwait, you can also choose your academic track (scientific or literary) so suggestions match the majors you can apply to.</p></div>
   </div></section>
 
   <section class="band hsec"><div class="wrap ugrid">
@@ -2945,6 +2943,12 @@ function home(){
       <ul class="ulist"><li>${I.check}<span>Available programs and majors</span></li><li>${I.check}<span>Admission requirements, with sources and dates</span></li><li>${I.check}<span>Links to program and course pages</span></li><li>${I.check}<span>Tuition, language and location</span></li></ul>
       <a class="btn navy" href="#universities" style="margin-top:22px">View all universities ${I.arrow}</a></div>
     <div class="uprev">${ex.map(u=>`<a class="urow" href="#university-${u.id}"><span class="ubadge sm">${u.short}</span><span class="utx"><b>${u.name}</b><small>${u.type} · ${u.location.split("(")[0].trim()}</small></span><span class="marr">${I.arrow}</span></a>`).join("")}<a class="umore" href="#universities">+ ${nK-ex.length} more in Kuwait and ${nW} worldwide</a></div>
+  </div></section>
+
+  <section class="band csec2"><div class="wrap">
+    <div class="hsh"><span class="kicker">Majors people often confuse</span><h2>Similar names, very different degrees</h2><p>Some majors sound alike but lead to different classes and careers. Pick a pair to see how they really differ.</p></div>
+    <div class="ctabs" role="tablist">${PAIRS.map((p,i)=>`<button role="tab" class="ctab${st.pair===i?" on":""}" data-cpair="${i}" aria-selected="${st.pair===i}">${M[p.a].name} <em>vs</em> ${M[p.b].name}</button>`).join("")}</div>
+    <div id="cpanel">${pairPanel()}</div>
   </div></section>`}
 
 function renderSl(){const el=$("#slbar");if(!el)return;const n=S.majors.length;
