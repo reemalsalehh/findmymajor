@@ -836,6 +836,7 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 .qsec{background:transparent;color:inherit;padding-block:clamp(40px,5vw,72px) clamp(16px,3vw,32px)}
 .qsec .qgrid{background:var(--band);color:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);box-shadow:0 24px 60px -30px rgba(15,37,64,.5)}
 @media(max-width:760px){.qsec .qgrid{width:auto;margin-inline:12px;border-radius:22px}}
+.opt .arw{color:var(--muted);font-weight:600;white-space:nowrap}.opt .ar{font-size:1.08em;line-height:1}.opt.on .arw{color:var(--tealink)}
 
 :root{--c1:light-dark(#0f2a4a,#9cc3f0);--c3:light-dark(#9aa9bb,#6f8199)}
 </style>
@@ -3003,7 +3004,7 @@ function major(id){const m=M[id];if(!m)return notFound();
 /* ---------- Kuwait education system + academic track (asked before the original quiz) ---------- */
 const PRE=[
   {id:"kuwait",group:"About you",q:"Do you currently study at a school in Kuwait?",hint:"This helps us show majors you can apply to in Kuwait.",max:1,opts:[{l:"Yes",t:{}},{l:"No",t:{}}]},
-  {id:"track",group:"About you",q:"Which academic track are you enrolled in?",hint:"In Kuwait, many science, engineering and health majors only accept the scientific track.",max:1,opts:[{l:"Scientific",t:{}},{l:"Literary",t:{}}]}
+  {id:"track",group:"About you",q:"Which academic track are you enrolled in?",hint:"In Kuwait, many science, engineering and health majors only accept the scientific track.",max:1,opts:[{l:"Scientific",ar:"علمي",t:{}},{l:"Literary",ar:"أدبي",t:{}}]}
 ];
 const STEPS=()=>(S.answers.kuwait||[])[0]===0?[PRE[0],PRE[1],...QUIZ]:[PRE[0],...QUIZ];
 const trackOf=ans=>(ans.kuwait||[])[0]!==0?"none":(ans.track||[])[0]===1?"literary":(ans.track||[])[0]===0?"scientific":"none";
@@ -3015,7 +3016,7 @@ function renderQ(){const el=$("#qz");if(!el)return;const ST=STEPS();const i=Math
   el.innerHTML=`<div class="prog"><span>Question ${i+1} of ${ST.length}: ${q.group}</span><span>${done} answered</span></div>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ST.length}" aria-valuenow="${done}" aria-label="Quiz progress"><i style="width:${done/ST.length*100}%"></i></div>
   <div class="qcard${qDir?(qDir>0?" slide-in":" slide-back"):""}"><h2 id="qh" tabindex="-1">${q.q}</h2><p class="hint">${q.hint}${multi?` <b id="qsel">${a.length} of ${q.max} selected</b>`:""}</p>
-    <div class="opts${pre?" two":""}" role="group" aria-labelledby="qh">${q.opts.map((o,j)=>{const on=a.includes(j);const dis=multi&&!on&&a.length>=q.max;return `<button class="opt${multi?"":" radio"}${on?" on":""}${pre?" big":""}" data-opt="${j}" aria-pressed="${on}" aria-disabled="${dis}"><span class="box2">${on?I.check:""}</span><span>${o.l}${o.ar?` <span class="ar" lang="ar" dir="rtl">(${o.ar})</span>`:""}</span></button>`}).join("")}</div>
+    <div class="opts${pre?" two":""}" role="group" aria-labelledby="qh">${q.opts.map((o,j)=>{const on=a.includes(j);const dis=multi&&!on&&a.length>=q.max;return `<button class="opt${multi?"":" radio"}${on?" on":""}${pre?" big":""}" data-opt="${j}" aria-pressed="${on}" aria-disabled="${dis}"><span class="box2">${on?I.check:""}</span><span>${o.l}${o.ar?` <span class="arw">(<bdi class="ar" lang="ar" dir="rtl">${o.ar}</bdi>)</span>`:""}</span></button>`}).join("")}</div>
     <div class="qnav"><button class="btn ghost" id="qback" ${i===0?"disabled":""}>Back</button><span class="msg" id="qmsg" aria-live="polite"></span>
       <button class="btn pri" id="qnext" ${a.length?"":"disabled"}>${i===ST.length-1?"See my results":"Next"} ${I.arrow}</button></div>
   </div>
