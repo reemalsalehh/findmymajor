@@ -809,6 +809,11 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 .split i{display:block;height:100%;background:var(--c1)}
 @media(max-width:640px){.srow2{grid-template-columns:1fr;gap:8px}.sb{grid-template-columns:minmax(0,1fr) 110px}}
 .prow>div:first-child{flex:1 1 280px}
+/* profile: merged study-life section */
+.lifegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ticks.one{grid-template-columns:1fr}
+.nextline{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--panel);font-size:15.5px}
+@media(max-width:760px){.lifegrid{grid-template-columns:1fr}}
 
 :root{--c1:light-dark(#0f2a4a,#9cc3f0);--c3:light-dark(#9aa9bb,#6f8199)}
 </style>
@@ -864,7 +869,7 @@ const MAJORS = [
   id:"computer-science", name:"Computer Science", cat:"technology",
   tagline:"Learn how to make computers solve problems, from apps to artificial intelligence.",
   overview:[
-    "Computer Science is the study of how computers work and how to give them instructions to solve problems. You learn to write code, but also the thinking behind it: how to break a big problem into small steps, how to make a program fast, and how to store information so it can be found again.",
+    "Computer Science is about giving computers instructions to solve problems. You learn to write code, and the thinking behind it, like breaking a big problem into small steps and making programs fast.",
     "It is more math and logic than many students expect, and less about fixing computers. Most of your time is spent writing, testing and improving programs, often in teams."
   ],
   length:"About 4 years", math:"High",
@@ -2097,6 +2102,10 @@ const LIT_OVERRIDE={
 };
 MAJORS.forEach(m=>{const o=LIT_OVERRIDE[m.id];m.lit=o?o[0]:LIT_BY_CAT[m.cat];m.litNote=o?o[1]:""});
 
+// Profiles show the six most useful courses first.
+const COURSE_FIRST={"computer-science":["Introduction to Programming","Discrete Mathematics","Data Structures","Algorithms","Artificial Intelligence","Software Engineering"]};
+MAJORS.forEach(m=>{const o=COURSE_FIRST[m.id];if(o)m.courses.sort((a,b)=>{const ia=o.indexOf(a.name),ib=o.indexOf(b.name);return (ia<0?99:ia)-(ib<0?99:ib)})});
+
 // Universities. Every fact carries a status:
 //  "official"  = checked on the university's own website or official document (date in src)
 //  "secondary" = from a reputable secondary source (rankings body, accreditor, news), not the university itself
@@ -2724,7 +2733,7 @@ const canApply=(p,sec)=>!p.sec?"na":p.sec==="both"?"yes":p.sec==="scientific"?(s
 const LITL={yes:"Scientific or literary",some:"Depends on the university",no:"Scientific section only"};
 const fitLabel=f=>f>=.72?"Strong fit":f>=.55?"Good fit":f>=.38?"Worth exploring":"Weaker fit";
 const fitDots=f=>{const n=Math.max(1,Math.min(5,Math.round(f*5+.4)));return `<span class="dots5" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`};
-const STYLE_L={theory:"Theory and reading",practical:"Labs and practical work",projects:"Projects and teamwork",research:"Research"};
+const STYLE_L={theory:"Lectures and reading",practical:"Labs and practical work",projects:"Projects and teamwork",research:"Research"};
 
 function mcard(m,extra=""){return `<article class="card mcard">
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="ico">${I[m.cat]}</div><span class="tag">${CAT[m.cat].name}</span>${m.hidden?`<span class="tag gem">Lesser-known</span>`:""}</div>
@@ -2952,27 +2961,21 @@ function major(id){const m=M[id];if(!m)return notFound();
       <h1>${m.name}</h1><p>${m.tagline}</p>
       <div class="facts"><div class="fact">Typical length<b>${m.length}</b></div><div class="fact">Math level<b>${m.math}</b></div><div class="fact">Main focus<b>${topTraits(m).join(" + ")}</b></div><div class="fact">Field<b>${CAT[m.cat].name}</b></div><div class="fact">Kuwait high school section<b>${LITL[m.lit]}</b></div></div></div>
     <div class="acts">${saveBtn("major",m.id,"Save major")}<button class="btn light" data-compare="${m.id}">${I.scale} Compare</button></div></div></section>
-  <nav class="jump" aria-label="Sections"><div class="wrap">${[["ov","Overview"],["study","What you'll study"],["classes","Classes explained"],["style","How it's taught"],["doing","What you'll do"],["procon","Pros and challenges"],["skills","Skills"],["careers","Careers"],["enjoy","Who'd enjoy it"],["where","Where to study"]].map(([a,b])=>`<a href="#major-${m.id}" data-jump="${a}">${b}</a>`).join("")}</div></nav>
+  <nav class="jump" aria-label="Sections"><div class="wrap">${[["ov","Overview"],["classes","What you'll study"],["life","Study life"],["skills","Skills"],["careers","Careers"],["fit","Is it for you?"],["where","Where to study"]].map(([a,b])=>`<a href="#major-${m.id}" data-jump="${a}">${b}</a>`).join("")}</div></nav>
   <div class="wrap prof"><div>
-    ${sec("ov",I.book,"Overview","",`<div class="overview">${m.overview.map(p=>`<p>${p}</p>`).join("")}</div>`)}
-    ${sec("study",I.list,"What you will study","Examples of real courses in this major.",`<div class="studylist">${m.courses.map(c=>`<div><b>${c.name}</b><small>${c.year}</small></div>`).join("")}</div><p class="vary">${I.question}<span><b>Courses vary between universities.</b> Names, order and options differ. Check the study plan on the university's website before you apply.</span></p>`)}
-    ${sec("classes",I.bulb,"Understanding your classes","What each course actually means, in plain words, and something you might do in it.",`<div class="classes">${m.courses.map(cl).join("")}</div>`)}
-    ${sec("style",I.scale,"How it's taught","How much of the degree is usually spent on each kind of learning. This is a typical picture and varies by university.",`<div class="stybars">${Object.keys(STYLE_L).map(k=>`<div class="sty"><span>${STYLE_L[k]}</span><span class="segs" aria-label="${lvl(sty[k])}">${[1,2,3].map(i=>`<i class="${i<=(sty[k]||0)?"on":""}"></i>`).join("")}</span><b>${lvl(sty[k])}</b></div>`).join("")}</div>`)}
-    ${sec("doing",I.hand,"What you'll actually do","A realistic picture of a normal week.",`<ul class="ticks">${(m.doing||[]).map(x=>`<li>${I.check}<span>${x}</span></li>`).join("")}</ul>`)}
-    ${sec("procon",I.plusminus,"Advantages and challenges","Every major has both. Knowing the hard parts early helps you prepare.",`<div class="fit"><div class="yes"><h3>Advantages</h3><ul>${(m.pros||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>Challenges</h3><ul>${(m.cons||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
-    ${sec("skills",I.star,"Skills you develop","",`<div class="skills">${m.skills.map(s=>`<div class="skill">${I.check}<div><b>${s.name}</b><span>${s.desc}</span></div></div>`).join("")}</div>`)}
-    ${sec("careers",I.brief,"Career opportunities","Examples of jobs graduates go into. Some need further study or a licence.",`<div class="careers">${m.careers.map(c=>`<div class="career"><b>${c.title}</b><span>${c.desc}</span></div>`).join("")}</div>
-      <div class="fit" style="margin-top:16px"><div class="no"><h3>Where graduates work</h3><ul>${(m.work||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>After graduating</h3><p style="margin:0">${m.next||""}</p></div></div>`)}
-    ${sec("enjoy",I.user,"Who might enjoy this major?","",`<div class="fit"><div class="yes"><h3>You might enjoy it if…</h3><ul>${m.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>It might feel harder if…</h3><ul>${m.harder.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
+    ${sec("ov",I.book,"What it is","",`<div class="overview">${m.overview.map(p=>`<p>${p}</p>`).join("")}</div>`)}
+    ${sec("classes",I.bulb,"What you'll study","Real courses in this major, explained simply.",`<div class="classes">${m.courses.slice(0,6).map(cl).join("")}</div><p class="vary">${I.question}<span><b>Courses vary between universities.</b> Check the study plan on the university's website before you apply.</span></p>`)}
+    ${sec("life",I.hand,"What studying it is like","A typical picture. It varies by university.",`<div class="lifegrid"><div class="stybars">${Object.keys(STYLE_L).map(k=>`<div class="sty"><span>${STYLE_L[k]}</span><span class="segs" aria-label="${lvl(sty[k])}">${[1,2,3].map(i=>`<i class="${i<=(sty[k]||0)?"on":""}"></i>`).join("")}</span><b>${lvl(sty[k])}</b></div>`).join("")}</div><ul class="ticks one">${(m.doing||[]).slice(0,4).map(x=>`<li>${I.check}<span>${x}</span></li>`).join("")}</ul></div>`)}
+    ${sec("skills",I.star,"Skills you'll build","",`<div class="skills">${m.skills.slice(0,4).map(s=>`<div class="skill">${I.check}<div><b>${s.name}</b><span>${s.desc}</span></div></div>`).join("")}</div>`)}
+    ${sec("careers",I.brief,"Where it can lead","Example jobs for graduates.",`<div class="careers">${m.careers.map(c=>`<div class="career"><b>${c.title}</b><span>${c.desc}</span></div>`).join("")}</div>${m.next?`<p class="nextline"><b>After graduating:</b> ${m.next}</p>`:""}`)}
+    ${sec("fit",I.user,"Is it right for you?","",`<div class="fit"><div class="yes"><h3>You might enjoy it if…</h3><ul>${m.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>Things to know first</h3><ul>${(m.cons&&m.cons.length?m.cons:m.harder).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
     ${sec("where",I.pin,"Where you can study it","Universities in FindMyMajor that offer this major or a closely related program.",offers.length?`${kw.length?`<div class="box" style="margin-bottom:14px"><h3>In Kuwait</h3>${kw.map(urow).join("")}</div>`:`<p class="muted">None of the Kuwait universities listed so far offer this exact major.</p>`}${ww.length?`<div class="box"><h3>Around the world</h3>${ww.map(urow).join("")}</div>`:""}${offers.length>1?`<a class="btn navy" style="margin-top:16px" href="#study-${m.id}">${I.table} Compare these universities</a>`:""}`:`<p class="muted">No universities listed yet.</p>`)}
     <nav class="morein" aria-label="More majors in this field"><h3>More in ${CAT[m.cat].name}</h3><div class="mlinks">${MAJORS.filter(x=>x.cat===m.cat&&x.id!==m.id).map(x=>`<a href="#major-${x.id}">${x.name} ${I.arrow}</a>`).join("")}</div>
       <div class="pn">${(()=>{const i2=MAJORS.findIndex(x=>x.id===m.id);const pv=MAJORS[(i2-1+MAJORS.length)%MAJORS.length],nx=MAJORS[(i2+1)%MAJORS.length];return `<a href="#major-${pv.id}">← ${pv.name}</a><a href="#explore">All majors</a><a href="#major-${nx.id}">${nx.name} →</a>`})()}</div></nav>
   </div>
   <aside class="side">
-    <div class="box myth"><h3>Myth vs reality</h3><div class="lab">Myth</div><p>${m.myth.m}</p><div class="lab">Reality</div><p style="margin:0">${m.myth.r}</p></div>
     ${(()=>{const cf=CONFUSED.filter(x=>x[0]===m.id||x[1]===m.id);return cf.length?`<div class="box conf"><h3>Often confused with</h3>${cf.map(([x,y,t])=>{const o=M[x===m.id?y:x];return `<div class="cfrow"><a href="#major-${o.id}"><b>${o.name}</b></a><p>${t}</p><button class="linkbtn" data-pair="${m.id},${o.id}">Compare side by side</button></div>`}).join("")}</div>`:""})()}
     <div class="box rel"><h3>Related majors</h3>${m.related.filter(r=>M[r]).map(r=>`<a href="#major-${r}"><span class="ico">${I[M[r].cat]}</span>${M[r].name}</a>`).join("")}</div>
-    <div class="box"><h3>Not sure yet?</h3><p class="muted" style="font-size:15px">Compare ${m.name} with another major, or take the quiz to see how well it fits you.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy sm" data-compare="${m.id}">Compare</button><a class="btn ghost sm" href="#quiz">Take the quiz</a></div></div>
   </aside></div>`}
 
 /* ---------- Kuwait education system + academic track (asked before the original quiz) ---------- */
@@ -3141,34 +3144,25 @@ function renderCmp(){const el=$("#cmp");if(!el)return;const ms=[...new Set(S.com
       ["Math",m=>mathLv[m.math]/3,m=>m.math],
       ["Science",m=>(m.traits.science||0)/3,m=>lvl(m.traits.science)],
       ["Practical and lab work",m=>(m.style?.practical||0)/3,m=>lvl(m.style?.practical)],
-      ["Theory and reading",m=>(m.style?.theory||0)/3,m=>lvl(m.style?.theory)],
+      ["Lectures and reading",m=>(m.style?.theory||0)/3,m=>lvl(m.style?.theory)],
       ["Projects and teamwork",m=>(m.style?.projects||0)/3,m=>lvl(m.style?.projects)],
       ["Working with people",m=>(m.traits.people||0)/3,m=>lvl(m.traits.people)]
     ].map(([l,f,v])=>`<div class="srow2"><span class="lbl">${l}</span><div class="sbars">${ms.map((m,i)=>`<div class="sb"><div class="t"><i style="width:${Math.max(4,Math.round(f(m)*100))}%;background:${CC[i]}"></i></div><span>${v(m)}</span></div>`).join("")}</div></div>`).join("")}
-    <div class="srow2"><span class="lbl">Theory vs practice<small class="muted" style="display:block;font-weight:500;font-size:12.5px">dark = theory, teal = practical</small></span><div class="sbars">${ms.map((m,i)=>{const th=m.style?.theory||0,pr=m.style?.practical||0,t=Math.round(th/((th+pr)||1)*100);return `<div class="sb"><div class="split"><i style="width:${t}%"></i></div><span>${t>=60?"More theory":t<=40?"More practical":"Balanced"}</span></div>`}).join("")}</div></div>
+    <div class="srow2"><span class="lbl">Class learning vs hands-on<small class="muted" style="display:block;font-weight:500;font-size:12.5px">dark = lectures and reading, teal = hands-on</small></span><div class="sbars">${ms.map((m,i)=>{const th=m.style?.theory||0,pr=m.style?.practical||0,t=Math.round(th/((th+pr)||1)*100);return `<div class="sb"><div class="split"><i style="width:${t}%"></i></div><span>${t>=60?"More class learning":t<=40?"More hands-on":"Balanced"}</span></div>`}).join("")}</div></div>
     <div class="srow2"><span class="lbl">Shared careers</span><div class="sbars"><div class="sb wide">${(()=>{const sets=ms.map(m=>new Set(m.careers.map(c=>c.title.toLowerCase())));const sh=[...sets[0]].filter(x=>sets.every(st2=>st2.has(x)));return sh.length?sh.map(x=>`<span class="chip">${cap(x)}</span>`).join(" "):"None of the example careers are shared, so these majors lead in different directions."})()}</div></div></div>
     </div></div>
   <div class="csec"><h2>Quick decision guide</h2><p class="sub">Which one wins if this matters most to you?</p><div class="guide">${guide.map(([l,w])=>`<div><span>${l}</span><b>${w}</b></div>`).join("")}</div></div>
-  <div class="csec"><h2>At a glance</h2><div class="scroll"><table class="ctable"><thead><tr><th></th>${ms.map((m,i)=>`<th><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${CC[i]};margin-right:8px"></span><a href="#major-${m.id}" style="color:inherit">${m.name}</a></th>`).join("")}</tr></thead><tbody>
+  <div class="csec"><h2>Details</h2><div class="scroll"><table class="ctable"><thead><tr><th></th>${ms.map((m,i)=>`<th><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${CC[i]};margin-right:8px"></span><a href="#major-${m.id}" style="color:inherit">${m.name}</a></th>`).join("")}</tr></thead><tbody>
     <tr><th>Field</th>${ms.map(m=>`<td>${CAT[m.cat].name}</td>`).join("")}</tr>
     <tr><th>Typical length</th>${ms.map(m=>`<td>${m.length}</td>`).join("")}</tr>
-    <tr><th>Math</th>${ms.map(m=>`<td>${m.math}</td>`).join("")}</tr>
-    <tr><th>Science</th>${ms.map(m=>`<td>${lvl(m.traits.science)}</td>`).join("")}</tr>
-    <tr><th>Main focus</th>${ms.map(m=>`<td>${topTraits(m).join(", ")}</td>`).join("")}</tr>
     <tr><th>Kuwait high school section</th>${ms.map(m=>`<td>${LITL[m.lit]}</td>`).join("")}</tr>
     <tr><th>Your quiz fit</th>${ms.map(m=>`<td>${S.result?fitOf(m):`<a href="#quiz">Take the quiz</a>`}</td>`).join("")}</tr>
     <tr><th>Universities in Kuwait</th>${ms.map(m=>`<td>${KUW.filter(u=>u.colleges.some(c=>c.programs.some(p=>p.major===m.id))).map(u=>u.short).join(", ")||"None listed"}</td>`).join("")}</tr>
     <tr><th>Shortlist</th>${ms.map(m=>`<td>${saveBtn("major",m.id)}</td>`).join("")}</tr></tbody></table></div></div>
-  <div class="csec"><h2>How each is taught</h2><p class="sub">Typical mix of learning styles (varies by university).</p><div class="key">${nm}</div>
-    <div class="fbars">${Object.keys(STYLE_L).map(k=>`<div class="frow"><span class="lbl">${STYLE_L[k]}</span><div class="bs">${ms.map((m,i)=>`<div class="b" title="${m.name}: ${lvl(m.style?.[k])}"><i style="width:${(m.style?.[k]||0)/3*100}%;background:${CC[i]}"></i></div>`).join("")}</div></div>`).join("")}</div></div>
-  <div class="csec"><h2>Focus profile</h2><p class="sub">How much each major relies on each area (0 to 3).</p><div class="key">${nm}</div>
-    <div class="fbars">${traitsAny.map(k=>`<div class="frow"><span class="lbl">${TRAITS[k]}</span><div class="bs">${ms.map((m,i)=>`<div class="b" title="${m.name}: ${m.traits[k]||0} of 3"><i style="width:${(m.traits[k]||0)/3*100}%;background:${CC[i]}"></i></div>`).join("")}</div></div>`).join("")}</div></div>
   <div class="csec"><h2>What you'd actually study</h2><p class="sub">Example courses, explained simply.</p>
     <div class="shared"><b>Overlapping subjects:</b> ${shared.length?[...new Set(shared)].slice(0,4).join("; ")+". These cover similar ground.":"none of the example courses overlap, so expect quite different classes from the first year."}</div>
     ${cols(m=>`<ul>${m.courses.slice(0,6).map(c=>`<li><b>${c.name}</b><span>${c.plain}</span></li>`).join("")}</ul>`)}</div>
-  <div class="csec"><h2>A normal week</h2>${cols(m=>`<ul>${(m.doing||[]).map(x=>`<li>${x}</li>`).join("")}</ul>`)}</div>
-  <div class="csec"><h2>Advantages and challenges</h2>${cols(m=>`<p style="font-weight:700;margin-bottom:6px;color:var(--tealink)">Advantages</p><ul>${(m.pros||[]).map(x=>`<li>${x}</li>`).join("")}</ul><p style="font-weight:700;margin:12px 0 6px">Challenges</p><ul>${(m.cons||[]).map(x=>`<li>${x}</li>`).join("")}</ul>`)}</div>
-  <div class="csec"><h2>Skills and careers</h2>${cols(m=>`<p style="font-weight:700;margin-bottom:6px">Skills</p><div class="chips" style="margin-bottom:14px">${m.skills.map(s=>`<span class="chip">${s.name}</span>`).join("")}</div><p style="font-weight:700;margin-bottom:6px">Careers</p><ul>${m.careers.map(c=>`<li><b>${c.title}</b><span>${c.desc}</span></li>`).join("")}</ul><p style="font-weight:700;margin:12px 0 6px">Where graduates work</p><ul>${(m.work||[]).map(x=>`<li>${x}</li>`).join("")}</ul>`)}</div>
+  <div class="csec"><h2>Skills and careers</h2>${cols(m=>`<p style="font-weight:700;margin-bottom:6px">Skills</p><div class="chips" style="margin-bottom:14px">${m.skills.map(s=>`<span class="chip">${s.name}</span>`).join("")}</div><p style="font-weight:700;margin-bottom:6px">Careers</p><ul>${m.careers.map(c=>`<li><b>${c.title}</b><span>${c.desc}</span></li>`).join("")}</ul>`)}</div>
   <div class="csec"><h2>Which one is for you?</h2><div class="ccols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${ms.map((m,i)=>`<div class="ccol" style="border-top:4px solid ${CC[i]}"><h3>Choose ${m.name} if…</h3><ul>${m.enjoy.slice(0,3).map(x=>`<li>${low(x)}</li>`).join("")}</ul><p class="muted" style="font-size:14px;margin:10px 0 0"><b>Maybe not if</b> ${low(m.harder[0])}.</p></div>`).join("")}</div></div>`}
 
 const FAQ=[
