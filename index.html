@@ -2953,7 +2953,6 @@ function renderSl(){const el=$("#slbar");if(!el)return;const n=S.majors.length;
     ${n?`<div class="slchips">${S.majors.map(id=>`<span class="slchip"><a href="#major-${id}">${M[id].name}</a><button data-save="major:${id}" class="slx rm" aria-label="Remove ${M[id].name} from shortlist">${I.x}</button></span>`).join("")}</div>`:""}
     <div class="slacts">${n>=2?`<button class="btn ghost sm" data-slcmp="1">${I.scale} Compare saved</button>`:""}<a class="btn navy sm" href="#shortlist">Open my shortlist ${I.arrow}</a></div></div>`}
 function explore(){const gems=MAJORS.filter(m=>m.hidden).length;return `<section class="phead"><div class="wrap"><h1>Explore majors</h1><p>Browse ${MAJORS.length} majors across ${CATEGORIES.length} fields. Open any major to see its classes explained, how it's taught, the careers it leads to and where to study it.</p></div></section>
-  <section class="band slim"><div class="wrap"><div id="slbar"></div></div></section>
   ${recentRow()}
   <section class="band" style="padding-top:28px"><div class="wrap">
     <div class="filters"><div class="fsearch">${I.search}<label for="eq" class="sr">Search majors</label><input id="eq" type="search" placeholder="Search by major, subject or career (e.g. doctor, coding)" value="${esc(st.q)}"><button class="clear" id="eqclear" aria-label="Clear search" ${st.q?"":"hidden"}>${I.x}</button></div>
@@ -2961,6 +2960,7 @@ function explore(){const gems=MAJORS.filter(m=>m.hidden).length;return `<section
     <div class="introw"><span>Or start from an interest:</span>${INTERESTS.map(it=>`<button data-fcat="int-${it.id}" class="chip btnchip${st.cat==="int-"+it.id?" on":""}" aria-pressed="${st.cat==="int-"+it.id}">${it.q}</button>`).join("")}</div>
     <div id="elist"></div>
     <div class="box" style="margin-top:40px"><h3 style="font-size:18px">Often confused</h3><div class="chips" style="margin-top:6px">${CONFUSED.map(([a,b])=>`<button class="chip btnchip" data-pair="${a},${b}">${M[a].name} vs ${M[b].name}</button>`).join("")}</div></div>
+    <div id="slbar" style="margin-top:28px"></div>
   </div></section>`}
 const filtered=()=>{let list=search(st.q);if(st.cat.startsWith("int-")){const it=INTERESTS.find(x=>"int-"+x.id===st.cat);list=list.filter(m=>it&&it.majors.includes(m.id))}else if(COLLECTIONS[st.cat])list=list.filter(m=>COLLECTIONS[st.cat].ids.includes(m.id));else if(st.cat==="hidden")list=list.filter(m=>m.hidden);else if(st.cat!=="all")list=list.filter(m=>m.cat===st.cat);return list};
 const catName=()=>st.cat.startsWith("int-")?`"${(INTERESTS.find(x=>"int-"+x.id===st.cat)||{q:""}).q}"`:COLLECTIONS[st.cat]?COLLECTIONS[st.cat].name:st.cat==="hidden"?"lesser-known majors":st.cat!=="all"?CAT[st.cat].name:"";
