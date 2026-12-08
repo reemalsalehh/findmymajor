@@ -2918,11 +2918,6 @@ function home(){
     </div>
   </div></section>
 
-  <section class="band hsec"><div class="wrap">
-    <div class="hsh"><span class="kicker">Discover majors</span><h2>Degrees you might not have pictured yourself in</h2><p>A few of the ${MAJORS.length} majors on FindMyMajor. Each one explains the real classes, the skills you'd build and where it can lead.</p></div>
-    <div class="mlist">${HOME_MAJORS.map(([id,d])=>{const m=M[id];return `<a class="mrow" href="#major-${id}"><span class="mico">${I[m.cat]}</span><span class="mtx"><span class="mfield">${CAT[m.cat].name}</span><b>${m.name}</b><span>${d}</span></span><span class="marr">${I.arrow}</span></a>`}).join("")}</div>
-    <a class="btn ghost" href="#explore" style="margin-top:28px">Browse all ${MAJORS.length} majors ${I.arrow}</a>
-  </div></section>
 
   <section class="band csec2"><div class="wrap">
     <div class="hsh"><span class="kicker">Majors people often confuse</span><h2>Similar names, very different degrees</h2><p>Some majors sound alike but lead to different classes and careers. Pick a pair to see how they really differ.</p></div>
@@ -3003,8 +2998,8 @@ function major(id){const m=M[id];if(!m)return notFound();
 
 /* ---------- Kuwait education system + academic track (asked before the original quiz) ---------- */
 const PRE=[
-  {id:"kuwait",group:"About you",q:"Are you following the Kuwaiti education system?",hint:"This helps us show majors you can apply to in Kuwait.",max:1,opts:[{l:"Yes",t:{}},{l:"No",t:{}}]},
-  {id:"track",group:"About you",q:"Which high school section are you in?",hint:"In Kuwait, many science, engineering and health majors only accept the scientific section.",max:1,opts:[{l:"Scientific",ar:"علمي",t:{}},{l:"Literary",ar:"أدبي",t:{}}]}
+  {id:"kuwait",group:"About you",q:"Do you currently study at a school in Kuwait?",hint:"This helps us show majors you can apply to in Kuwait.",max:1,opts:[{l:"Yes",t:{}},{l:"No",t:{}}]},
+  {id:"track",group:"About you",q:"Which academic track are you enrolled in?",hint:"In Kuwait, many science, engineering and health majors only accept the scientific track.",max:1,opts:[{l:"Scientific",t:{}},{l:"Literary",t:{}}]}
 ];
 const STEPS=()=>(S.answers.kuwait||[])[0]===0?[PRE[0],PRE[1],...QUIZ]:[PRE[0],...QUIZ];
 const trackOf=ans=>(ans.kuwait||[])[0]!==0?"none":(ans.track||[])[0]===1?"literary":(ans.track||[])[0]===0?"scientific":"none";
@@ -3033,12 +3028,12 @@ function kuwaitFit(m,tr){const rows=KUW.map(u=>({u,ps:u.colleges.flatMap(c=>c.pr
   if(tr==="none")return `<li><b>Offered in Kuwait at:</b> ${rows.map(link).join(", ")}. <a href="#study-${m.id}">Compare their requirements</a></li>`;
   const best=x=>{const r=x.ps.map(p=>canApply(p,tr));return r.includes("yes")?"yes":r.includes("check")?"check":"no"};
   const g={yes:[],check:[],no:[]};rows.forEach(x=>g[best(x)].push(x));
-  return `${g.yes.length?`<li><b>Accepts your section:</b> ${g.yes.map(link).join(", ")}</li>`:""}${g.check.length?`<li><b>Check with the university:</b> ${g.check.map(link).join(", ")}</li>`:""}${g.no.length?`<li><b>Needs the scientific section:</b> ${g.no.map(link).join(", ")}</li>`:""}<li><a href="#study-${m.id}">Compare requirements in Kuwait</a></li>`}
+  return `${g.yes.length?`<li><b>Accepts your track:</b> ${g.yes.map(link).join(", ")}</li>`:""}${g.check.length?`<li><b>Check with the university:</b> ${g.check.map(link).join(", ")}</li>`:""}${g.no.length?`<li><b>Needs the scientific track:</b> ${g.no.map(link).join(", ")}</li>`:""}<li><a href="#study-${m.id}">Compare requirements in Kuwait</a></li>`}
 function results(){const R=S.result;if(!R)return `<section class="phead"><div class="wrap"><h1>Your results</h1><p>You haven't taken the quiz yet.</p></div></section><div class="wrap band"><div class="empty"><h3>No results yet</h3><p>Answer ${QUIZ.length} quick questions to get personalised major suggestions.</p><a class="btn pri" href="#quiz">Take the quiz</a></div></div>`;
   const vmax=Math.max(1,...TK.map(k=>R.v[k]));const tops=TK.filter(k=>R.v[k]>0).sort((a,b)=>R.v[b]-R.v[a]);
   const tr=R.track||"none";const okR=R.ranks.filter(r=>tr!=="literary"||M[r.id].lit!=="no"),blocked=tr==="literary"?R.ranks.filter(r=>M[r.id].lit==="no").slice(0,4):[];
   const top=okR.slice(0,5),also=okR.slice(5,9);
-  const trackNote=tr==="literary"?`<div class="trackbar">${I.compass}<span><b>Literary section (أدبي):</b> these recommendations only include majors that usually accept the literary section in Kuwait. Majors that need the scientific section are listed separately at the bottom.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:tr==="scientific"?`<div class="trackbar">${I.compass}<span><b>Scientific section (علمي):</b> you can usually apply to all of these majors in Kuwait, as long as you meet each university's minimum percentage.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:"";
+  const trackNote=tr==="literary"?`<div class="trackbar">${I.compass}<span><b>Literary track:</b> these recommendations only include majors that usually accept the literary track in Kuwait. Majors that need the scientific track are listed separately at the bottom.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:tr==="scientific"?`<div class="trackbar">${I.compass}<span><b>Scientific track:</b> you can usually apply to all of these majors in Kuwait, as long as you meet each university's minimum percentage.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:"";
   return `<section class="phead"><div class="wrap profile"><div><div class="crumb"><a href="#quiz">Find your fit</a> / Results (${esc(R.at)})</div><h1>Majors worth exploring</h1>
     <p>Your answers point most strongly to <b style="color:#fff">${listJoin(tops.slice(0,3).map(k=>TRAITS[k].toLowerCase()))}</b>. These majors focus on the same things. Use them as ideas to explore, not a final decision.</p>
     <div class="cta"><button class="btn pri" id="saveTop">${I.mark} Save top 3</button><button class="btn light" id="cmpTop">${I.scale} Compare top 3</button><button class="btn light" id="retake">Retake quiz</button></div></div>
@@ -3046,7 +3041,7 @@ function results(){const R=S.result;if(!R)return `<section class="phead"><div cl
   <section class="band"><div class="wrap">
     ${trackNote}<details class="how"><summary>${I.question} How do we choose these majors?</summary><p>Each answer you gave adds points to areas like technology, people or creativity. Each major has its own focus on the same areas. We compare the two and list the majors with the most overlap. "Strong fit" means a lot of overlap, and "Worth exploring" means some. This is not a test score or a prediction of how well you'd do. It's a starting point for exploring.</p></details>
     <div class="res">${top.map((r,i)=>{const m=M[r.id];return `<article class="rcard">
-    <div class="rtop"><div class="rank">${i+1}</div><div><span class="tag">${CAT[m.cat].name}</span>${m.hidden?` <span class="tag gem">Lesser-known</span>`:""}<h2 style="font-size:24px;margin-top:6px"><a href="#major-${m.id}" style="color:inherit;text-decoration:none">${m.name}</a></h2></div><div class="fitl">${fitDots(r.fit)}<b>${fitLabel(r.fit)}</b>${tr!=="none"?`<span class="elig ${m.lit==="some"&&tr==="literary"?"maybe":""}">${tr==="literary"&&m.lit==="some"?"Some universities accept your section":"Open to your section"}</span>`:""}</div></div>
+    <div class="rtop"><div class="rank">${i+1}</div><div><span class="tag">${CAT[m.cat].name}</span>${m.hidden?` <span class="tag gem">Lesser-known</span>`:""}<h2 style="font-size:24px;margin-top:6px"><a href="#major-${m.id}" style="color:inherit;text-decoration:none">${m.name}</a></h2></div><div class="fitl">${fitDots(r.fit)}<b>${fitLabel(r.fit)}</b>${tr!=="none"?`<span class="elig ${m.lit==="some"&&tr==="literary"?"maybe":""}">${tr==="literary"&&m.lit==="some"?"Some universities accept your track":"Open to your track"}</span>`:""}</div></div>
     <div class="rbody">
       <div><h4>Your answers that point here</h4><ul>${r.why.map(w=>`<li>${cap(w)}</li>`).join("")||"<li>A general overlap with your interests</li>"}</ul>${r.traits.length?`<p class="muted" style="font-size:14px;margin:8px 0 0">Shared focus: ${listJoin(r.traits.map(k=>TRAITS[k].toLowerCase()))}.</p>`:""}</div>
       <div><h4>What you would study</h4><ul>${m.courses.slice(0,3).map(c=>`<li><b>${c.name}:</b> ${c.plain}</li>`).join("")}</ul></div>
