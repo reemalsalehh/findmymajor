@@ -839,6 +839,11 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 .opt .arw{color:var(--muted);font-weight:600;white-space:nowrap}.opt .ar{font-size:1.08em;line-height:1}.opt.on .arw{color:var(--tealink)}
 .hero.h2 .f1{top:34%}.hero.h2 .f2{top:36%}
 @media(max-width:520px){.hero.h2 .f2{top:6%}.hero.h2 .f1{top:40%}}
+.hquiz{margin:16px 0 0;color:rgba(255,255,255,.75);font-size:15px}
+.hquiz a{color:#9fe0d8;font-weight:700;text-underline-offset:3px}
+.admjump{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:#9fe0d8;font-weight:700;text-decoration:none;font-size:15px}
+.admjump:hover{text-decoration:underline}.admjump svg{width:16px;height:16px}
+#adm .vary{margin:0 0 14px}
 
 :root{--c1:light-dark(#0f2a4a,#9cc3f0);--c3:light-dark(#9aa9bb,#6f8199)}
 </style>
@@ -2114,15 +2119,15 @@ const EXTRAS = {
 };
 MAJORS.forEach(m=>Object.assign(m,EXTRAS[m.id]||{}));
 
-// Which Kuwaiti high school section each major usually accepts.
-// "yes" = usually open to both scientific and literary sections; "some" = depends on the university; "no" = scientific section usually required.
+// Which Kuwaiti academic track each major usually accepts.
+// "yes" = usually open to both scientific and literary tracks; "some" = depends on the university; "no" = scientific track usually required.
 // Based on the admission rules collected in unis.js (e.g. AASU, AUK, AU, KU) — students should confirm with each university.
 const LIT_BY_CAT={business:"yes",arts:"yes",social:"yes",technology:"no",science:"no",engineering:"no",health:"no"};
 const LIT_OVERRIDE={
   "architecture":["no",""],
-  "supply-chain":["some","Check each university: Abdullah Al Salem University's Supply Chain program needs the scientific section, while Kuwait University offers Operations and Supply Chain Management in its College of Business Administration."],
-  "interior-design":["some","Check each university. Design programs set their own rules for which high school sections they accept."],
-  "information-systems":["some","Some universities accept the literary section for this major (for example, the Australian University's Management Information Systems degree accepts both sections). Many computing-based programs need the scientific section, so check each university."]
+  "supply-chain":["some","Check each university: Abdullah Al Salem University's Supply Chain program needs the scientific track, while Kuwait University offers Operations and Supply Chain Management in its College of Business Administration."],
+  "interior-design":["some","Check each university. Design programs set their own rules for which academic tracks they accept."],
+  "information-systems":["some","Some universities accept the literary track for this major (for example, the Australian University's Management Information Systems degree accepts both sections). Many computing-based programs need the scientific track, so check each university."]
 };
 MAJORS.forEach(m=>{const o=LIT_OVERRIDE[m.id];m.lit=o?o[0]:LIT_BY_CAT[m.cat];m.litNote=o?o[1]:""});
 
@@ -2143,7 +2148,7 @@ const UNIS = [
   website:"https://www.ku.edu.kw",
   links:{admissions:"https://www.ku.edu.kw/media-center/news/jamt-alkwyt-alhdwd-aldnya-lltqdym-70-fy-almyt-lkhryjy-alqsm-allmy-w78-fy-almyt", rules:"https://do.ku.edu.kw/sites/default/files/2024-11/AdmissionRulesEnglish%20.pdf"},
   desc:"Kuwait's national public university, founded in 1966. It has more than 15 colleges covering science, engineering, medicine and health, business, law, arts, education and social sciences. Most colleges have moved to the Sabah Al-Salem University City campus in Shadadiya.",
-  minSummary:"70% scientific section, 78% literary section (2026–2027); higher for many colleges",
+  minSummary:"70% scientific track, 78% literary track (2026–2027); higher for many colleges",
   colleges:[
     {name:"College of Science", programs:[
       {name:"B.Sc. Computer Science", major:"computer-science", status:"official", url:"https://www.cs.ku.edu.kw"},
@@ -2190,11 +2195,11 @@ const UNIS = [
     ]}
   ],
   admissions:[
-    {text:"Minimum high school percentage to apply (Kuwaiti students): 70% scientific section, 78% literary section.", status:"official", src:"KU announcement, July 2026, for 2026–2027"},
+    {text:"Minimum high school percentage to apply (Kuwaiti students): 70% scientific track, 78% literary track.", status:"official", src:"KU announcement, July 2026, for 2026–2027"},
     {text:"Meeting the minimum does not guarantee a seat. Many colleges set higher minimums and admit by competition and available places.", status:"official", src:"KU announcement, July 2026"},
     {text:"Most colleges rank applicants by an 'equivalent average' that combines your high school percentage with KU Academic Aptitude Test results. The Colleges of Science and Law use separate criteria.", status:"official", src:"KU admission rules 2024/2025"},
     {text:"Example: the College of Business Administration weights 70% high school, 15% English test and 15% math test.", status:"official", src:"KU College of Business Administration website"},
-    {text:"Medicine and Dentistry: at least 85% (scientific section). Pharmacy, Public Health and Allied Health: at least 80%.", status:"official", src:"KU admission rules 2024/2025 (check for the current year)"},
+    {text:"Medicine and Dentistry: at least 85% (scientific track). Pharmacy, Public Health and Allied Health: at least 80%.", status:"official", src:"KU admission rules 2024/2025 (check for the current year)"},
     {text:"Non-Kuwaiti and GCC students are admitted under separate categories and conditions.", status:"check", src:"Ask KU Admission and Registration"}
   ],
   tuition:[{text:"Public university. Tuition rules depend on nationality and admission category. Confirm with KU.", status:"check", src:""}]
@@ -2205,7 +2210,7 @@ const UNIS = [
   website:"https://aasu.edu.kw",
   links:{programs:"https://aasu.edu.kw/undergraduateProgram", admissions:"https://aasu.edu.kw/pages/undergraduate-admissions"},
   desc:"Kuwait's second public university, set up by law in 2019. It took its first students in 2023–2024 and focuses on future-oriented fields linked to Kuwait Vision 2035. Its colleges are Business and Entrepreneurship, Computing and Systems Engineering, Engineering and Energy, and Medicine and Health Sciences.",
-  minSummary:"80% scientific section (85% literary for two business programs)",
+  minSummary:"80% scientific track (85% literary for two business programs)",
   colleges:[
     {name:"College of Computing and Systems Engineering", programs:[
       {name:"Computer Systems Engineering", major:"computer-engineering", status:"official", url:"https://aasu.edu.kw/undergraduateProgram"},
@@ -2228,8 +2233,8 @@ const UNIS = [
     ]}
   ],
   admissions:[
-    {text:"Computing, and Engineering and Energy: at least 80% from the scientific section.", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
-    {text:"Business and Entrepreneurship: at least 80% scientific section, or 85% literary section (Entrepreneurship and Digital Marketing only).", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
+    {text:"Computing, and Engineering and Energy: at least 80% from the scientific track.", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
+    {text:"Business and Entrepreneurship: at least 80% scientific track, or 85% literary track (Entrepreneurship and Digital Marketing only).", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
     {text:"Applicants are ranked by a weighted score. For engineering and computing: 65% high school, 15% national English test, 20% national math test. For business: 70% high school, 15% English, 15% math.", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
     {text:"IELTS or TOEFL results can replace the English admissions test if submitted during the application window.", status:"official", src:"AASU undergraduate admissions page, checked December 2026"},
     {text:"Online applications for the second semester of 2026–2027: December 27–30, 2026.", status:"official", src:"AASU undergraduate admissions page, checked December 2026"}
@@ -2269,7 +2274,7 @@ const UNIS = [
     {text:"Minimum high school result: 60% for the Kuwaiti government system (percentage), or GPA 2.00 for modular, American, Arabic private and bilingual systems.", status:"official", src:"AUK first-time students page, checked December 2026"},
     {text:"Official TOEFL or IELTS scores are required as proof of English. A typed personal essay is also required.", status:"official", src:"AUK first-time students page, checked December 2026"},
     {text:"You need an official final transcript certified by Kuwait's Ministry of Education, plus a high school equivalency.", status:"official", src:"AUK first-time students page, checked December 2026"},
-    {text:"Some programs, such as engineering, require the scientific section. Admission to AUK does not guarantee entry to a specific program.", status:"official", src:"AUK first-time students page, checked December 2026"}
+    {text:"Some programs, such as engineering, require the scientific track. Admission to AUK does not guarantee entry to a specific program.", status:"official", src:"AUK first-time students page, checked December 2026"}
   ],
   tuition:[
     {text:"KWD 210 per credit hour (standard undergraduate tuition).", status:"official", src:"AUK tuition and fees, 2025–2026"},
@@ -2282,7 +2287,7 @@ const UNIS = [
   website:"https://www.gust.edu.kw",
   links:{admissions:"https://www.gust.edu.kw/admissions", tuition:"https://www.gust.edu.kw/admissions/tuition-fees"},
   desc:"Kuwait's first private university, founded in 2002. It teaches in English through its College of Arts & Sciences, College of Business Administration and College of Engineering & Architecture. Its business college is AACSB-accredited.",
-  minSummary:"GPA 2.00 (60%); 2.25 (65%) scientific section for engineering",
+  minSummary:"GPA 2.00 (60%); 2.25 (65%) scientific track for engineering",
   colleges:[
     {name:"College of Arts and Sciences", programs:[
       {name:"B.Sc. Computer Science", major:"computer-science", status:"official"},
@@ -2303,7 +2308,7 @@ const UNIS = [
   ],
   admissions:[
     {text:"Minimum high school GPA of 2.00 (about 60%).", status:"official", src:"GUST brochure, February 2026"},
-    {text:"Engineering needs a GPA of at least 2.25 (about 65%) from the scientific section.", status:"official", src:"GUST brochure, February 2026"},
+    {text:"Engineering needs a GPA of at least 2.25 (about 65%) from the scientific track.", status:"official", src:"GUST brochure, February 2026"},
     {text:"Applicants take the GUST English and Math Placement Test. A TOEFL iBT or IELTS score can be used for English instead.", status:"official", src:"GUST brochure, February 2026"},
     {text:"You need transcripts certified by the Ministry of Education's Private Education Department, an equivalency letter, Civil ID and passport copies, and photos.", status:"official", src:"GUST brochure, February 2026"}
   ],
@@ -2318,7 +2323,7 @@ const UNIS = [
   website:"https://www.aum.edu.kw",
   links:{admissions:"https://www.aum.edu.kw/english/admission/undergraduate-admission/application-requirements"},
   desc:"A private university founded in 2005, with a College of Engineering and Technology and a College of Business Administration, plus an English Preparatory Program. Its business college is AACSB-accredited.",
-  minSummary:"70% scientific section for engineering; 60% (scientific or literary) for business",
+  minSummary:"70% scientific track for engineering; 60% (scientific or literary) for business",
   colleges:[
     {name:"College of Engineering and Technology", programs:[
       {name:"Mechanical Engineering", major:"mechanical-engineering", status:"secondary"},
@@ -2337,8 +2342,8 @@ const UNIS = [
     ]}
   ],
   admissions:[
-    {text:"College of Engineering and Technology: scientific section, GPA 2.50 (70%) or above.", status:"official", src:"AUM application requirements page, checked December 2026"},
-    {text:"College of Business Administration: scientific or arts (literary) section, GPA 2.0 (60%) or above.", status:"official", src:"AUM application requirements page, checked December 2026"},
+    {text:"College of Engineering and Technology: scientific track, GPA 2.50 (70%) or above.", status:"official", src:"AUM application requirements page, checked December 2026"},
+    {text:"College of Business Administration: scientific or arts (literary) track, GPA 2.0 (60%) or above.", status:"official", src:"AUM application requirements page, checked December 2026"},
     {text:"Certificates must be certified by Kuwait's Ministry of Education and issued within the last 3 years.", status:"official", src:"AUM application requirements page, checked December 2026"},
     {text:"All applicants take AUM's English Language Skill Assessment (minimum 110 points) and Math Skill Assessment.", status:"official", src:"AUM application requirements page, checked December 2026"}
   ],
@@ -2350,7 +2355,7 @@ const UNIS = [
   website:"https://www.au.edu.kw",
   links:{admissions:"https://www.au.edu.kw/admissions/4-year-bachelor-applicants/", rules:"https://www.au.edu.kw/wp-content/uploads/2026/08/AU-Admissions-Policy.pdf"},
   desc:"Formerly the Australian College of Kuwait, founded in 2004. It offers diplomas and bachelor's degrees in engineering, business, aviation and maritime studies, taught in English. Many students start with a 2-year diploma and continue to a bachelor's (the '2+2' pathway).",
-  minSummary:"60% (either section) for business; 65% for aviation; engineering via diploma",
+  minSummary:"60% (either track) for business; 65% for aviation; engineering via diploma",
   colleges:[
     {name:"College of Engineering", programs:[
       {name:"Bachelor of Technology in Mechanical Engineering", major:"mechanical-engineering", status:"official", note:"Engineering technology degree, usually reached through the 2+2 diploma pathway."},
@@ -2368,7 +2373,7 @@ const UNIS = [
     ]}
   ],
   admissions:[
-    {text:"Direct-entry bachelor's: Management Information Systems, Events Management, and Banking and Finance need 60% (scientific or literary section). Aviation and Airport Operations needs 65%.", status:"official", src:"AU bachelor applicants page, checked December 2026"},
+    {text:"Direct-entry bachelor's: Management Information Systems, Events Management, and Banking and Finance need 60% (scientific or literary track). Aviation and Airport Operations needs 65%.", status:"official", src:"AU bachelor applicants page, checked December 2026"},
     {text:"2+2 pathway: finish a related AU (or equivalent) diploma with a GPA of at least 2.00, then continue to the bachelor's in the same field.", status:"official", src:"AU Admissions Policy, 2026"},
     {text:"English: take AU's English Placement Test, or submit IELTS or TOEFL scores that meet AU's minimums. Students who need more English can join the Intensive English Program first.", status:"official", src:"AU bachelor applicants page and Admissions Policy, checked December 2026"}
   ],
@@ -2508,8 +2513,8 @@ const UNIS = [
 }
 ];
 
-// Which high school section (Kuwait) each program accepts, taken only from the admission rules above.
-// "both" = scientific or literary; "scientific" = scientific section only; "check" = not confirmed.
+// Which academic track (Kuwait) each program accepts, taken only from the admission rules above.
+// "both" = scientific or literary; "scientific" = scientific track only; "check" = not confirmed.
 // The second value is the source status of that rule.
 const SEC_RULES={
   "kuwait-university":(c,p)=>/Medicine|Dentistry/.test(p.name)?["scientific","official"]:["check","check"],
@@ -2751,10 +2756,10 @@ const topTraits=(m,n=2)=>TK.filter(k=>m.traits[k]).sort((a,b)=>m.traits[b]-m.tra
 const unisFor=id=>UNIS.map(u=>({u,ps:u.colleges.flatMap(c=>c.programs).filter(p=>p.major===id)})).filter(x=>x.ps.length);
 const STAT={official:["ok","Official source"],secondary:["sec","Secondary source"],check:["chk","Check official site"]};
 const badge=s=>{const [c,l]=STAT[s]||STAT.check;return `<span class="badge ${c}">${s==="official"?I.check:""}${l}</span>`};
-const SECL={both:"Scientific or literary",scientific:"Scientific section only",check:"Section: check with university"};
+const SECL={both:"Scientific or literary",scientific:"Scientific track only",check:"Track: check with university"};
 const secBadge=p=>p.sec?`<span class="sbadge ${p.sec}" title="${p.secStatus==="official"?"From the university's official admission rules":"Not confirmed. Check with the university."}">${SECL[p.sec]}</span>`:"";
 const canApply=(p,sec)=>!p.sec?"na":p.sec==="both"?"yes":p.sec==="scientific"?(sec==="scientific"?"yes":"no"):"check";
-const LITL={yes:"Scientific or literary",some:"Depends on the university",no:"Scientific section only"};
+const LITL={yes:"Scientific or literary",some:"Depends on the university",no:"Scientific track only"};
 const fitLabel=f=>f>=.72?"Strong fit":f>=.55?"Good fit":f>=.38?"Worth exploring":"Weaker fit";
 const fitDots=f=>{const n=Math.max(1,Math.min(5,Math.round(f*5+.4)));return `<span class="dots5" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`};
 const STYLE_L={theory:"Lectures and reading",practical:"Labs and practical work",projects:"Projects and teamwork",research:"Research"};
@@ -2915,6 +2920,7 @@ function home(){
       <h1>Find a future that feels right for you.</h1>
       <p class="lead">FindMyMajor helps high school students explore university majors and understand what each degree really involves, from the classes you'd take to the careers it can lead to.</p>
       <div class="cta"><a class="btn pri big" href="#explore">Explore Majors ${I.arrow}</a></div>
+      <p class="hquiz">Not sure where to start? <a href="#quiz">Take the Find Your Fit quiz</a></p>
     </div>
     <div class="hvis">${crossroads()}
       <a class="float f1" href="#major-marketing">${I.business}Marketing<span class="fgo">${I.arrow}</span></a>
@@ -2958,7 +2964,7 @@ function renderSl(){const el=$("#slbar");if(!el)return;const n=S.majors.length;
   el.innerHTML=`<div class="slbar"><div class="slhead"><span class="slico">${I.mark}</span><div><b>My shortlist</b><small>${n?`${n} saved major${n>1?"s":""}${S.unis.length?` and ${S.unis.length} universit${S.unis.length>1?"ies":"y"}`:""}`:"Tap Save on any major and it will appear here."}</small></div></div>
     ${n?`<div class="slchips">${S.majors.map(id=>`<span class="slchip"><a href="#major-${id}">${M[id].name}</a><button data-save="major:${id}" class="slx rm" aria-label="Remove ${M[id].name} from shortlist">${I.x}</button></span>`).join("")}</div>`:""}
     <div class="slacts">${n>=2?`<button class="btn ghost sm" data-slcmp="1">${I.scale} Compare saved</button>`:""}<a class="btn navy sm" href="#shortlist">Open my shortlist ${I.arrow}</a></div></div>`}
-function explore(){const gems=MAJORS.filter(m=>m.hidden).length;return `<section class="phead"><div class="wrap"><h1>Explore majors</h1><p>Browse ${MAJORS.length} majors across ${CATEGORIES.length} fields. Open any major to see its classes explained, how it's taught, the careers it leads to and where to study it.</p></div></section>
+function explore(){const gems=MAJORS.filter(m=>m.hidden).length;return `<section class="phead"><div class="wrap"><h1>Explore majors</h1><p>Browse ${MAJORS.length} majors across ${CATEGORIES.length} fields. Open any major to see what you'd study, what the degree is really like, where it can lead and how it differs from similar majors. Try <b>Lesser-known</b> for majors you may not have heard of.</p></div></section>
   ${recentRow()}
   <section class="band" style="padding-top:28px"><div class="wrap">
     <div class="filters"><div class="fsearch">${I.search}<label for="eq" class="sr">Search majors</label><input id="eq" type="search" placeholder="Search by major, subject or career (e.g. doctor, coding)" value="${esc(st.q)}"><button class="clear" id="eqclear" aria-label="Clear search" ${st.q?"":"hidden"}>${I.x}</button></div>
@@ -2984,16 +2990,17 @@ function major(id){const m=M[id];if(!m)return notFound();
   return `<section class="phead mhead"><div class="wrap"><div>
       <div class="crumb"><a href="#explore">Explore majors</a> / <a href="#explore" data-gocat="${m.cat}">${CAT[m.cat].name}</a></div>
       <h1>${m.name}</h1><p>${m.tagline}</p>
-      <div class="facts"><div class="fact">Typical length<b>${m.length}</b></div><div class="fact">Math level<b>${m.math}</b></div><div class="fact">Main focus<b>${topTraits(m).join(" + ")}</b></div><div class="fact">Field<b>${CAT[m.cat].name}</b></div><div class="fact">Kuwait high school section<b>${LITL[m.lit]}</b></div></div></div>
+      <div class="facts"><div class="fact">Typical length<b>${m.length}</b></div><div class="fact">Math level<b>${m.math}</b></div><div class="fact">Main focus<b>${topTraits(m).join(" + ")}</b></div><div class="fact">Field<b>${CAT[m.cat].name}</b></div><div class="fact">Kuwait academic track<b>${LITL[m.lit]}</b></div></div></div>
     <div class="acts">${saveBtn("major",m.id,"Save major")}<button class="btn light" data-compare="${m.id}">${I.scale} Compare</button></div></div></section>
-  <nav class="jump" aria-label="Sections"><div class="wrap">${[["ov","Overview"],["classes","What you'll study"],["life","Study life"],["skills","Skills"],["careers","Careers"],["fit","Is it for you?"],["where","Where to study"]].map(([a,b])=>`<a href="#major-${m.id}" data-jump="${a}">${b}</a>`).join("")}</div></nav>
+  <nav class="jump" aria-label="Sections"><div class="wrap">${[["ov","Overview"],["classes","What you'll study"],["life","Study life"],["skills","Skills"],["careers","Careers"],["procon","Pros and challenges"],["fit","Is it for you?"],["where","Where to study"]].map(([a,b])=>`<a href="#major-${m.id}" data-jump="${a}">${b}</a>`).join("")}</div></nav>
   <div class="wrap prof"><div>
     ${sec("ov",I.book,"What it is","",`<div class="overview">${m.overview.map(p=>`<p>${p}</p>`).join("")}</div>`)}
     ${sec("classes",I.bulb,"What you'll study","Real courses in this major, explained simply.",`<div class="classes">${m.courses.slice(0,6).map(cl).join("")}</div><p class="vary">${I.question}<span><b>Courses vary between universities.</b> Check the study plan on the university's website before you apply.</span></p>`)}
     ${sec("life",I.hand,"What studying it is like","A typical picture. It varies by university.",`<div class="lifegrid"><div class="stybars">${Object.keys(STYLE_L).map(k=>`<div class="sty"><span>${STYLE_L[k]}</span><span class="segs" aria-label="${lvl(sty[k])}">${[1,2,3].map(i=>`<i class="${i<=(sty[k]||0)?"on":""}"></i>`).join("")}</span><b>${lvl(sty[k])}</b></div>`).join("")}</div><ul class="ticks one">${(m.doing||[]).slice(0,4).map(x=>`<li>${I.check}<span>${x}</span></li>`).join("")}</ul></div>`)}
     ${sec("skills",I.star,"Skills you'll build","",`<div class="skills">${m.skills.slice(0,4).map(s=>`<div class="skill">${I.check}<div><b>${s.name}</b><span>${s.desc}</span></div></div>`).join("")}</div>`)}
     ${sec("careers",I.brief,"Where it can lead","Example jobs for graduates.",`<div class="careers">${m.careers.map(c=>`<div class="career"><b>${c.title}</b><span>${c.desc}</span></div>`).join("")}</div>${m.next?`<p class="nextline"><b>After graduating:</b> ${m.next}</p>`:""}`)}
-    ${sec("fit",I.user,"Is it right for you?","",`<div class="fit"><div class="yes"><h3>You might enjoy it if…</h3><ul>${m.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>Things to know first</h3><ul>${(m.cons&&m.cons.length?m.cons:m.harder).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
+    ${sec("procon",I.scale,"Advantages and challenges","The good parts, and what students often find difficult.",`<div class="fit"><div class="yes"><h3>Advantages</h3><ul>${(m.pros||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>Challenges</h3><ul>${(m.cons||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
+    ${sec("fit",I.user,"Is it right for you?","",`<div class="fit"><div class="yes"><h3>You might enjoy it if…</h3><ul>${m.enjoy.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="no"><h3>It might not suit you if…</h3><ul>${(m.harder||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`)}
     ${sec("where",I.pin,"Where you can study it","Universities in FindMyMajor that offer this major or a closely related program.",offers.length?`${kw.length?`<div class="box" style="margin-bottom:14px"><h3>In Kuwait</h3>${kw.map(urow).join("")}</div>`:`<p class="muted">None of the Kuwait universities listed so far offer this exact major.</p>`}${ww.length?`<div class="box"><h3>Around the world</h3>${ww.map(urow).join("")}</div>`:""}${offers.length>1?`<a class="btn navy" style="margin-top:16px" href="#study-${m.id}">${I.table} Compare these universities</a>`:""}`:`<p class="muted">No universities listed yet.</p>`)}
     <nav class="morein" aria-label="More majors in this field"><h3>More in ${CAT[m.cat].name}</h3><div class="mlinks">${MAJORS.filter(x=>x.cat===m.cat&&x.id!==m.id).map(x=>`<a href="#major-${x.id}">${x.name} ${I.arrow}</a>`).join("")}</div>
       <div class="pn">${(()=>{const i2=MAJORS.findIndex(x=>x.id===m.id);const pv=MAJORS[(i2-1+MAJORS.length)%MAJORS.length],nx=MAJORS[(i2+1)%MAJORS.length];return `<a href="#major-${pv.id}">← ${pv.name}</a><a href="#explore">All majors</a><a href="#major-${nx.id}">${nx.name} →</a>`})()}</div></nav>
@@ -3030,9 +3037,9 @@ function finishQuiz(){const ST=STEPS();if(ST.some(q=>!(S.answers[q.id]||[]).leng
 
 // Where in Kuwait a student could apply for a major, using each program's section rule.
 function kuwaitFit(m,tr){const rows=KUW.map(u=>({u,ps:u.colleges.flatMap(c=>c.programs).filter(p=>p.major===m.id)})).filter(x=>x.ps.length);
-  if(!rows.length)return `<li>Not offered by the Kuwait universities listed yet. <a href="#study-${m.id}">See options abroad</a></li>`;
   const link=x=>`<a href="#university-${x.u.id}">${x.u.short}</a>`;
-  if(tr==="none")return `<li><b>Offered in Kuwait at:</b> ${rows.map(link).join(", ")}. <a href="#study-${m.id}">Compare their requirements</a></li>`;
+  if(tr==="none"){const all=unisFor(m.id);return all.length?`<li><b>Universities that offer it:</b> ${all.map(x=>`<a href="#university-${x.u.id}">${x.u.short}</a>`).join(", ")}</li><li>Entry rules depend on your country's school system, so check each university's requirements for your qualification. <a href="#study-${m.id}">Compare these universities</a></li>`:`<li>No universities listed yet.</li>`}
+  if(!rows.length)return `<li>Not offered by the Kuwait universities listed yet. <a href="#study-${m.id}">See options abroad</a></li>`;
   const best=x=>{const r=x.ps.map(p=>canApply(p,tr));return r.includes("yes")?"yes":r.includes("check")?"check":"no"};
   const g={yes:[],check:[],no:[]};rows.forEach(x=>g[best(x)].push(x));
   return `${g.yes.length?`<li><b>Accepts your track:</b> ${g.yes.map(link).join(", ")}</li>`:""}${g.check.length?`<li><b>Check with the university:</b> ${g.check.map(link).join(", ")}</li>`:""}${g.no.length?`<li><b>Needs the scientific track:</b> ${g.no.map(link).join(", ")}</li>`:""}<li><a href="#study-${m.id}">Compare requirements in Kuwait</a></li>`}
@@ -3040,7 +3047,7 @@ function results(){const R=S.result;if(!R)return `<section class="phead"><div cl
   const vmax=Math.max(1,...TK.map(k=>R.v[k]));const tops=TK.filter(k=>R.v[k]>0).sort((a,b)=>R.v[b]-R.v[a]);
   const tr=R.track||"none";const okR=R.ranks.filter(r=>tr!=="literary"||M[r.id].lit!=="no"),blocked=tr==="literary"?R.ranks.filter(r=>M[r.id].lit==="no").slice(0,4):[];
   const top=okR.slice(0,5),also=okR.slice(5,9);
-  const trackNote=tr==="literary"?`<div class="trackbar">${I.compass}<span><b>Literary track:</b> these recommendations only include majors that usually accept the literary track in Kuwait. Majors that need the scientific track are listed separately at the bottom.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:tr==="scientific"?`<div class="trackbar">${I.compass}<span><b>Scientific track:</b> you can usually apply to all of these majors in Kuwait, as long as you meet each university's minimum percentage.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:"";
+  const trackNote=tr==="literary"?`<div class="trackbar">${I.compass}<span><b>Literary track:</b> these recommendations only include majors that usually accept the literary track in Kuwait. Majors that need the scientific track are listed separately at the bottom.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:tr==="scientific"?`<div class="trackbar">${I.compass}<span><b>Scientific track:</b> you can usually apply to all of these majors in Kuwait, as long as you meet each university's minimum percentage.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`:`<div class="trackbar">${I.compass}<span><b>Studying outside Kuwait:</b> these recommendations are based on your interests only, with no Kuwaiti school-track rules. Entry requirements depend on your school system, so check each university's rules for your qualification.</span><button class="linkbtn" data-edittrack="1">Change</button></div>`;
   return `<section class="phead"><div class="wrap profile"><div><div class="crumb"><a href="#quiz">Find your fit</a> / Results (${esc(R.at)})</div><h1>Majors worth exploring</h1>
     <p>Your answers point most strongly to <b style="color:#fff">${listJoin(tops.slice(0,3).map(k=>TRAITS[k].toLowerCase()))}</b>. These majors focus on the same things. Use them as ideas to explore, not a final decision.</p>
     <div class="cta"><button class="btn pri" id="saveTop">${I.mark} Save top 3</button><button class="btn light" id="cmpTop">${I.scale} Compare top 3</button><button class="btn light" id="retake">Retake quiz</button></div></div>
@@ -3053,18 +3060,18 @@ function results(){const R=S.result;if(!R)return `<section class="phead"><div cl
       <div><h4>Your answers that point here</h4><ul>${r.why.map(w=>`<li>${cap(w)}</li>`).join("")||"<li>A general overlap with your interests</li>"}</ul>${r.traits.length?`<p class="muted" style="font-size:14px;margin:8px 0 0">Shared focus: ${listJoin(r.traits.map(k=>TRAITS[k].toLowerCase()))}.</p>`:""}</div>
       <div><h4>What you would study</h4><ul>${m.courses.slice(0,3).map(c=>`<li><b>${c.name}:</b> ${c.plain}</li>`).join("")}</ul></div>
       <div><h4>How your interests line up</h4><div class="mbars">${TK.filter(k=>m.traits[k]).sort((a,b)=>m.traits[b]-m.traits[a]).slice(0,3).map(k=>`<div class="mb"><span>${TRAITS[k]}</span><div><i class="bu" style="width:${Math.max(4,Math.round(Math.max(0,R.v[k])/vmax*100))}%"></i><i class="bm" style="width:${Math.round(m.traits[k]/3*100)}%"></i></div></div>`).join("")}</div><p class="mkey"><span><i class="bu"></i>You</span><span><i class="bm"></i>This major</span></p></div>
-      <div><h4>Academic requirements</h4><ul class="req"><li><b>High school section (Kuwait):</b> ${LITL[m.lit]}</li><li><b>Math level:</b> ${m.math} · <b>Length:</b> ${m.length}</li>${kuwaitFit(m,tr)}</ul></div>
+      <div><h4>${tr==="none"?"Requirements and where to study":"Can you apply? (Kuwait)"}</h4><ul class="req">${tr!=="none"?`<li><b>Academic track (Kuwait):</b> ${LITL[m.lit].replace("section","track")}</li>`:""}<li><b>Math level:</b> ${m.math} · <b>Length:</b> ${m.length}</li>${kuwaitFit(m,tr)}</ul></div>
       <div><h4>Skills you could develop</h4><div class="chips">${m.skills.map(s=>`<span class="chip">${s.name}</span>`).join("")}</div></div>
       <div><h4>Possible careers</h4><div class="chips">${m.careers.map(c=>`<span class="chip">${c.title}</span>`).join("")}</div></div>
       ${(()=>{const L=[];if(tr==="literary"&&m.lit==="some")L.push(m.litNote);if(r.clash.length)L.push(`It involves ${listJoin(r.clash.map(k=>TRAITS[k].toLowerCase()))}, which you said you'd rather avoid.`);if(r.longer)L.push(`It usually takes ${low(m.length)}, which is longer than you said you'd like to study.`);if(mathLv[m.math]>=2.5&&!r.clash.includes("math")&&(R.v.math||0)<=2)L.push(`It uses a lot of math (${m.math.toLowerCase()}), so be ready to work hard at it.`);if(/licen/i.test(m.next||""))L.push(m.next);return L.length?`<div class="consider"><h4>Things to consider</h4><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""})()}</div>
     <div class="rfoot"><a class="btn navy sm" href="#major-${m.id}">Explore ${m.name} ${I.arrow}</a>${saveBtn("major",m.id)}</div></article>`}).join("")}</div>
     <h2 style="margin:48px 0 16px">Also worth a look</h2><div class="grid">${also.map(r=>mcard(M[r.id],`<div class="meta"><span style="color:var(--tealink);font-weight:700">${fitLabel(r.fit)}</span></div>`)).join("")}</div>
     <div class="nextsteps"><h2>What to do next</h2><ol>
-      <li><b>Read the classes.</b> Open your top match and read "Understanding your classes". Ask yourself if you'd enjoy studying them for four years.</li>
+      <li><b>Read the classes.</b> Open your top match and read "What you'll study". Ask yourself if you'd enjoy studying them for four years.</li>
       <li><b>Save and compare.</b> Save two or three majors and compare them side by side.</li>
       <li><b>Check the requirements.</b> Look at the universities that offer each major, and confirm admission rules on their official websites.</li>
       <li><b>Talk to someone.</b> Share your shortlist with a school counsellor, a teacher or a university student in that major.</li></ol></div>
-    ${blocked.length?`<details class="how" style="margin-top:40px"><summary>${I.question} Good matches that need the scientific section (${blocked.length})</summary><p>These also matched your interests, but in Kuwait they usually only accept the scientific section. They may still be options if you study abroad or take a different path, such as a foundation program.</p><div class="chips" style="margin-bottom:16px">${blocked.map(r=>`<a class="chip" style="text-decoration:none;color:inherit" href="#major-${r.id}">${M[r.id].name} · ${fitLabel(r.fit)}</a>`).join("")}</div></details>`:""}
+    ${blocked.length?`<details class="how" style="margin-top:40px"><summary>${I.question} Good matches that need the scientific track (${blocked.length})</summary><p>These also matched your interests, but in Kuwait they usually only accept the scientific track. They may still be options if you study abroad or take a different path, such as a foundation program.</p><div class="chips" style="margin-bottom:16px">${blocked.map(r=>`<a class="chip" style="text-decoration:none;color:inherit" href="#major-${r.id}">${M[r.id].name} · ${fitLabel(r.fit)}</a>`).join("")}</div></details>`:""}
   </div></section>`}
 
 function unis(){return `<section class="phead"><div class="wrap"><h1>Universities</h1><p>See which universities offer the majors you're interested in, what you need to apply, and what they cost. Every detail shows its source.</p></div></section>
@@ -3072,31 +3079,32 @@ function unis(){return `<section class="phead"><div class="wrap"><h1>Universitie
     <div class="ubar"><div class="utabs" role="group" aria-label="Region">${[["kuwait","In Kuwait"],["world","Around the world"],["all","All"]].map(([k,l])=>`<button class="tabbtn${st.uRegion===k?" on":""}" data-ureg="${k}" aria-pressed="${st.uRegion===k}">${l} (${k==="all"?UNIS.length:UNIS.filter(u=>u.region===k).length})</button>`).join("")}</div>
       <div class="utabs" role="group" aria-label="View">${[["cards","Cards",I.grid],["table","Table",I.table]].map(([k,l,ic])=>`<button class="tabbtn${st.uView===k?" on":""}" data-uview="${k}" aria-pressed="${st.uView===k}">${ic} ${l}</button>`).join("")}</div></div>
     <div class="ufilter"><label for="umaj" class="muted" style="font-weight:600">Offers this major:</label><select id="umaj"><option value="">Any major</option>${MAJORS.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<option value="${m.id}" ${st.uMajor===m.id?"selected":""}>${m.name}</option>`).join("")}</select>
-      <label for="usec" class="muted" style="font-weight:600">My high school section:</label><select id="usec"><option value="">Any</option><option value="scientific" ${st.uSec==="scientific"?"selected":""}>Scientific (علمي)</option><option value="literary" ${st.uSec==="literary"?"selected":""}>Literary (أدبي)</option></select></div>
+      <label for="usec" class="muted" style="font-weight:600">My academic track:</label><select id="usec"><option value="">Any</option><option value="scientific" ${st.uSec==="scientific"?"selected":""}>Scientific (علمي)</option><option value="literary" ${st.uSec==="literary"?"selected":""}>Literary (أدبي)</option></select></div>
     <div id="ulist"></div>
-    <div class="legend"><b>What the labels mean:</b> ${badge("official")} checked on the university's own website or documents · ${badge("secondary")} from a trusted outside source, such as a ranking site · ${badge("check")} not confirmed.<br><b>High school section:</b> <span class="sbadge both">Scientific or literary</span> <span class="sbadge scientific">Scientific section only</span> <span class="sbadge check">Section: check with university</span> (Kuwait programs only, from each university's admission rules). All information was checked in ${CHECKED}. Rules change every year, so always confirm on the official website.</div>
+    <div class="legend"><b>What the labels mean:</b> ${badge("official")} checked on the university's own website or documents · ${badge("secondary")} from a trusted outside source, such as a ranking site · ${badge("check")} not confirmed.<br><b>Academic track:</b> <span class="sbadge both">Scientific or literary</span> <span class="sbadge scientific">Scientific track only</span> <span class="sbadge check">Track: check with university</span> (Kuwait programs only, from each university's admission rules). All information was checked in ${CHECKED}. Rules change every year, so always confirm on the official website.</div>
   </div></section>`}
 function renderUnis(){const el=$("#ulist");if(!el)return;let list=UNIS.filter(u=>st.uRegion==="all"||u.region===st.uRegion);
   const rel=u=>u.colleges.flatMap(c=>c.programs).filter(p=>!st.uMajor||p.major===st.uMajor);
   const okSec=p=>!st.uSec||canApply(p,st.uSec)!=="no";
   list=list.filter(u=>rel(u).length&&rel(u).some(okSec));
-  if(!list.length){el.innerHTML=`<div class="empty"><h3>No universities match these filters</h3><p>${st.uMajor?`None of the listed universities offer ${M[st.uMajor].name}${st.uSec?" to your section":""} here. `:""}Try "All" regions, another major, or "Any" section.</p></div>`;return}
+  if(!list.length){el.innerHTML=`<div class="empty"><h3>No universities match these filters</h3><p>${st.uMajor?`None of the listed universities offer ${M[st.uMajor].name}${st.uSec?" to your track":""} here. `:""}Try "All" regions, another major, or "Any" track.</p></div>`;return}
   const offers=u=>st.uMajor?rel(u).filter(okSec):[];
-  if(st.uView==="table"){el.innerHTML=`<div class="scroll"><table class="ctable stack utable"><thead><tr><th>University</th><th>Type</th><th>Language</th><th>Minimum to apply</th><th>Tuition</th><th>${st.uMajor?"Program":"Majors here"}</th>${st.uMajor?"<th>High school section</th>":""}</tr></thead><tbody>${list.map(u=>`<tr><td><a href="#university-${u.id}"><b>${u.name}</b></a><br><small class="muted">${u.location}</small></td><td>${u.type}</td><td>${u.lang}</td><td>${u.minSummary}</td><td>${u.tuition[0].text}<br>${badge(u.tuition[0].status)}</td><td>${st.uMajor?offers(u).map(p=>p.name).join("; "):new Set(u.colleges.flatMap(c=>c.programs.map(p=>p.major)).filter(Boolean)).size}</td>${st.uMajor?`<td>${offers(u).map(p=>secBadge(p)||"Not applicable").join("<br>")}</td>`:""}</tr>`).join("")}</tbody></table></div>`;labelStacks();return}
+  if(st.uView==="table"){el.innerHTML=`<div class="scroll"><table class="ctable stack utable"><thead><tr><th>University</th><th>Type</th><th>Language</th><th>Minimum to apply</th><th>Tuition</th><th>${st.uMajor?"Program":"Majors here"}</th>${st.uMajor?"<th>Academic track</th>":""}</tr></thead><tbody>${list.map(u=>`<tr><td><a href="#university-${u.id}"><b>${u.name}</b></a><br><small class="muted">${u.location}</small></td><td>${u.type}</td><td>${u.lang}</td><td>${u.minSummary}</td><td>${u.tuition[0].text}<br>${badge(u.tuition[0].status)}</td><td>${st.uMajor?offers(u).map(p=>p.name).join("; "):new Set(u.colleges.flatMap(c=>c.programs.map(p=>p.major)).filter(Boolean)).size}</td>${st.uMajor?`<td>${offers(u).map(p=>secBadge(p)||"Not applicable").join("<br>")}</td>`:""}</tr>`).join("")}</tbody></table></div>`;labelStacks();return}
   el.innerHTML=`<div class="unistrip">${list.map(u=>{const ps=offers(u);return ucard(u,ps.length?`<div style="font-size:14px"><b>Offers:</b> ${ps.map(p=>`${p.name} ${secBadge(p)}`).join("<br>")}</div>`:"")}).join("")}</div>`}
 
 function uni(id){const u=U[id];if(!u)return notFound();
   const ms=[...new Set(u.colleges.flatMap(c=>c.programs.map(p=>p.major)).filter(Boolean))];
   const L=u.links||{};const linkset=[["Programs",L.programs],["Admissions",L.admissions],["Admission rules",L.rules],["Tuition",L.tuition]].filter(x=>x[1]);
   return `<section class="phead mhead"><div class="wrap"><div><div class="crumb"><a href="#universities">Universities</a> / ${u.region==="kuwait"?"Kuwait":"Around the world"}</div>
-    <h1>${u.name}</h1><div class="facts"><div class="fact">Location<b>${u.location}</b></div><div class="fact">Type<b>${u.type}</b></div><div class="fact">Teaching language<b>${u.lang}</b></div></div></div>
+    <h1>${u.name}</h1><div class="facts"><div class="fact">Location<b>${u.location}</b></div><div class="fact">Type<b>${u.type}</b></div><div class="fact">Teaching language<b>${u.lang}</b></div><div class="fact">Minimum to apply<b>${u.minSummary}</b></div></div><a class="admjump" href="#university-${u.id}" data-jump="adm">See admission requirements ${I.arrow}</a></div>
     <div class="acts">${saveBtn("uni",u.id,"Save university")}<a class="btn light" href="${u.website}" target="_blank" rel="noopener">Official website ${I.ext}</a></div></div></section>
   <div class="wrap prof"><div>
     <section><h2><span class="n">${I.book}</span>About</h2><p style="font-size:17px">${u.desc}</p></section>
+    <section id="adm"><h2><span class="n">${I.quiz}</span>Admission requirements</h2><p class="sub">Each item shows whether it was confirmed officially and where it came from.</p>
+      <p class="vary">${I.question}<span><b>Requirements can change every year.</b> Always check the <a href="${L.admissions||L.rules||u.website}" target="_blank" rel="noopener">official admissions page</a> before you apply.</span></p>
+      <ul class="adm">${u.admissions.map(a=>`<li>${badge(a.status)}<span>${a.text}${a.src?`<small>Source: ${a.src}</small>`:""}</span></li>`).join("")}</ul></section>
     <section><h2><span class="n">${I.list}</span>Programs and majors</h2><p class="sub">Tap a program to see its FindMyMajor profile, or open the program's own page where we found one.</p>
       <div class="colleges">${u.colleges.map(c=>`<div class="college"><h3>${c.name}</h3>${c.programs.map(p=>`<div class="prow"><div><b>${p.name}</b>${p.note?`<small>${p.note}</small>`:""}<small class="plinks">${p.major?`<a href="#major-${p.major}">${M[p.major].name} profile</a>`:""}${p.url?`<a href="${p.url}" target="_blank" rel="noopener">Program page ${I.ext}</a>`:""}</small></div><div class="pbadges">${badge(p.status)}${secBadge(p)}</div></div>`).join("")}</div>`).join("")}</div></section>
-    <section><h2><span class="n">${I.quiz}</span>Admission requirements</h2><p class="sub">With the source and date for each item. Always confirm before you apply.</p>
-      <ul class="adm">${u.admissions.map(a=>`<li>${badge(a.status)}<span>${a.text}${a.src?`<small>Source: ${a.src}</small>`:""}</span></li>`).join("")}</ul></section>
     <section><h2><span class="n">${I.brief}</span>Tuition</h2><p class="sub">Only shown when we found it from a reliable source.</p>
       <ul class="adm">${u.tuition.map(a=>`<li>${badge(a.status)}<span>${a.text}${a.src?`<small>Source: ${a.src}</small>`:""}</span></li>`).join("")}</ul></section>
   </div><aside class="side">
@@ -3107,7 +3115,7 @@ function uni(id){const u=U[id];if(!u)return notFound();
 
 function studyAt(id){const m=M[id];if(!m)return notFound();const offers=unisFor(id).sort((a,b)=>(a.u.region==="kuwait"?0:1)-(b.u.region==="kuwait"?0:1));
   return `<section class="phead"><div class="wrap"><div class="crumb"><a href="#major-${id}">${m.name}</a> / Where to study</div><h1>Where to study ${m.name}</h1><p>Compare the universities that offer ${m.name} or a closely related program.</p></div></section>
-  <section class="band" style="padding-top:28px"><div class="wrap">${offers.length?`<div class="scroll"><table class="ctable stack utable"><thead><tr><th>University</th><th>Program</th><th>Type</th><th>Minimum to apply</th><th>High school section</th><th>Tuition</th><th>Links</th></tr></thead><tbody>${offers.map(({u,ps})=>`<tr><td><a href="#university-${u.id}"><b>${u.name}</b></a><br><small class="muted">${u.region==="kuwait"?"Kuwait":u.location}</small></td><td>${ps.map(p=>`${p.name}${p.note?`<br><small class="muted">${p.note}</small>`:""}`).join("<br>")}<br>${badge(ps[0].status)}</td><td>${u.type}</td><td>${u.minSummary}</td><td>${u.region==="kuwait"?ps.map(p=>secBadge(p)).join("<br>"):"Not applicable"}</td><td>${u.tuition[0].text}</td><td>${ps.find(p=>p.url)?`<a href="${ps.find(p=>p.url).url}" target="_blank" rel="noopener">Program page ${I.ext}</a><br>`:""}<a href="${u.website}" target="_blank" rel="noopener">Website ${I.ext}</a><br>${saveBtn("uni",u.id)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><h3>No universities listed yet</h3></div>`}
+  <section class="band" style="padding-top:28px"><div class="wrap">${offers.length?`<div class="scroll"><table class="ctable stack utable"><thead><tr><th>University</th><th>Program</th><th>Type</th><th>Minimum to apply</th><th>Academic track</th><th>Tuition</th><th>Links</th></tr></thead><tbody>${offers.map(({u,ps})=>`<tr><td><a href="#university-${u.id}"><b>${u.name}</b></a><br><small class="muted">${u.region==="kuwait"?"Kuwait":u.location}</small></td><td>${ps.map(p=>`${p.name}${p.note?`<br><small class="muted">${p.note}</small>`:""}`).join("<br>")}<br>${badge(ps[0].status)}</td><td>${u.type}</td><td>${u.minSummary}</td><td>${u.region==="kuwait"?ps.map(p=>secBadge(p)).join("<br>"):"Not applicable"}</td><td>${u.tuition[0].text}</td><td>${ps.find(p=>p.url)?`<a href="${ps.find(p=>p.url).url}" target="_blank" rel="noopener">Program page ${I.ext}</a><br>`:""}<a href="${u.website}" target="_blank" rel="noopener">Website ${I.ext}</a><br>${saveBtn("uni",u.id)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><h3>No universities listed yet</h3></div>`}
   <div class="legend" style="margin-top:20px">Information checked in ${CHECKED}. Open each university for sources and full admission details.</div></div></section>`}
 
 let sel=[];
@@ -3180,7 +3188,7 @@ function renderCmp(){const el=$("#cmp");if(!el)return;const ms=[...new Set(S.com
   <div class="csec"><h2>Details</h2><div class="scroll"><table class="ctable"><thead><tr><th></th>${ms.map((m,i)=>`<th><span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${CC[i]};margin-right:8px"></span><a href="#major-${m.id}" style="color:inherit">${m.name}</a></th>`).join("")}</tr></thead><tbody>
     <tr><th>Field</th>${ms.map(m=>`<td>${CAT[m.cat].name}</td>`).join("")}</tr>
     <tr><th>Typical length</th>${ms.map(m=>`<td>${m.length}</td>`).join("")}</tr>
-    <tr><th>Kuwait high school section</th>${ms.map(m=>`<td>${LITL[m.lit]}</td>`).join("")}</tr>
+    <tr><th>Kuwait academic track</th>${ms.map(m=>`<td>${LITL[m.lit]}</td>`).join("")}</tr>
     <tr><th>Your quiz fit</th>${ms.map(m=>`<td>${S.result?fitOf(m):`<a href="#quiz">Take the quiz</a>`}</td>`).join("")}</tr>
     <tr><th>Universities in Kuwait</th>${ms.map(m=>`<td>${KUW.filter(u=>u.colleges.some(c=>c.programs.some(p=>p.major===m.id))).map(u=>u.short).join(", ")||"None listed"}</td>`).join("")}</tr>
     <tr><th>Shortlist</th>${ms.map(m=>`<td>${saveBtn("major",m.id)}</td>`).join("")}</tr></tbody></table></div></div>
@@ -3194,7 +3202,7 @@ const FAQ=[
  ["I have no idea what I want to study. Where do I start?","Start with the Find Your Fit quiz. It asks about what you enjoy, not just your grades. Then open two or three suggested majors and read the 'Understanding your classes' and 'What you'll actually do' sections. Save anything that seems interesting and compare them. It's normal to be unsure. Exploring is the first step."],
  ["How accurate is the quiz?","The quiz compares your answers with what each major focuses on, such as technology, people or creativity. It's a starting point for exploring, not a scientific test or a prediction of success. Talk to students, teachers and university advisors too."],
  ["What's the difference between a major and a career?","A major is what you study at university. A career is the work you do afterwards. One major can lead to many careers, and many careers accept graduates from different majors. Each major page lists example careers and where graduates work."],
- ["What do the 'scientific section' and 'literary section' mean?","In Kuwait's government high schools, students are in either the scientific section (علمي) or the literary section (أدبي). Many science, engineering and health programs only accept the scientific section, and minimum percentages can differ by section. Each university page shows what we found."],
+ ["What do the 'scientific track' and 'literary track' mean?","In Kuwait's government high schools, students are in either the scientific track (علمي) or the literary track (أدبي). Many science, engineering and health programs only accept the scientific track, and minimum percentages can differ by track. Each university page shows what we found."],
  ["Can I change my major later?","Most universities allow you to change your major, but each has its own rules, and changing can add extra semesters. That's why it helps to understand a major's real classes before choosing."],
  ["How much does university cost in Kuwait?","Private universities usually charge per credit hour. For example, AUK and GUST list KWD 210 per credit hour for non-engineering programs (more for engineering). A bachelor's degree is usually about 120–130 credit hours. Public university rules depend on nationality and admission category. Kuwaiti students may be eligible for government scholarships to private universities, so check with the Private Universities Council."],
  ["What is an aptitude test?","Kuwait University uses Academic Aptitude Tests (such as English and Math) for many colleges. Your results are combined with your high school percentage to make an 'equivalent average', which is used to rank applicants. Abdullah Al Salem University uses national English and math test scores in a similar way."],
