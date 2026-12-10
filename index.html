@@ -16,12 +16,12 @@
    TYPE Plus Jakarta Sans for headings + Inter for text
    LAYOUT navy hero band (text + map) on laptop; stacked title, search, map on phone */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#0f1f33,#e9f0f7);--muted:light-dark(#53647a,#a3b3c6);
---line:light-dark(#e1e7ee,#1f3555);--panel:light-dark(#f4f7fa,#10223a);--card:light-dark(#ffffff,#0f1f36);
---navy:light-dark(#0f2a4a,#1f4a7a);--navy2:light-dark(#163a64,#2a5a8f);--band:light-dark(#0f2a4a,#081525);
---teal:light-dark(#2b847e,#5db5ad);--tealink:light-dark(#22706b,#7cc9c1);--tealsoft:light-dark(#e4f2f0,#12312f);
---onband:#ffffff;--warn:light-dark(#8a5a00,#f0c36a);--warnsoft:light-dark(#fff4dc,#3a2c0c);--ok:light-dark(#22706b,#7cc9c1);
---slate:light-dark(#7b8ea6,#8ea3bd);--shadow:0 1px 2px rgb(15 42 74 / .06),0 6px 18px rgb(15 42 74 / .06)}
+--bg:var(--ld0);--ink:var(--ld1);--muted:var(--ld2);
+--line:var(--ld3);--panel:var(--ld4);--card:var(--ld5);
+--navy:var(--ld6);--navy2:var(--ld7);--band:var(--ld8);
+--teal:var(--ld9);--tealink:var(--ld10);--tealsoft:var(--ld11);
+--onband:#ffffff;--warn:var(--ld12);--warnsoft:var(--ld13);--ok:var(--ld10);
+--slate:var(--ld14);--shadow:0 1px 2px rgb(15 42 74 / .06),0 6px 18px rgb(15 42 74 / .06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -463,7 +463,7 @@ a.path:hover{border-color:var(--teal);transform:translateY(-2px)}
 .tabbtn{display:inline-flex;align-items:center;gap:6px}
 .legend{margin-top:28px;font-size:14px;color:var(--muted);line-height:2}
 .legend .badge{vertical-align:middle}
-.badge.sec{background:light-dark(#e6eef8,#1b3150);color:light-dark(#2d5486,#a9c6ea)}
+.badge.sec{background:var(--ld15);color:var(--ld16)}
 .plinks{display:flex!important;gap:14px;flex-wrap:wrap;margin-top:2px}
 .plinks a{display:inline-flex;align-items:center;gap:4px}
 .adm li small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
@@ -779,7 +779,7 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 /* high school section badges */
 .sbadge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;vertical-align:middle}
 .sbadge.both{background:var(--tealsoft);color:var(--ok)}
-.sbadge.scientific{background:light-dark(#e6eef8,#1b3150);color:light-dark(#1d4478,#a9c6ea)}
+.sbadge.scientific{background:var(--ld15);color:var(--ld17)}
 .sbadge.check{background:var(--warnsoft);color:var(--warn)}
 .pbadges{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 @media(max-width:560px){.pbadges{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
@@ -845,8 +845,8 @@ a.float:hover .fgo,a.float:focus-visible .fgo{background:#2b847e;color:#fff;tran
 .admjump:hover{text-decoration:underline}.admjump svg{width:16px;height:16px}
 #adm .vary{margin:0 0 14px}
 
-:root{--c1:light-dark(#0f2a4a,#9cc3f0);--c3:light-dark(#9aa9bb,#6f8199)}
-</style>
+:root{--c1:var(--ld18);--c3:var(--ld19)}
+:root{--ld0:#ffffff;--ld1:#0f1f33;--ld2:#53647a;--ld3:#e1e7ee;--ld4:#f4f7fa;--ld5:#ffffff;--ld6:#0f2a4a;--ld7:#163a64;--ld8:#0f2a4a;--ld9:#2b847e;--ld10:#22706b;--ld11:#e4f2f0;--ld12:#8a5a00;--ld13:#fff4dc;--ld14:#7b8ea6;--ld15:#e6eef8;--ld16:#2d5486;--ld17:#1d4478;--ld18:#0f2a4a;--ld19:#9aa9bb}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ld0:#0a1626;--ld1:#e9f0f7;--ld2:#a3b3c6;--ld3:#1f3555;--ld4:#10223a;--ld5:#0f1f36;--ld6:#1f4a7a;--ld7:#2a5a8f;--ld8:#081525;--ld9:#5db5ad;--ld10:#7cc9c1;--ld11:#12312f;--ld12:#f0c36a;--ld13:#3a2c0c;--ld14:#8ea3bd;--ld15:#1b3150;--ld16:#a9c6ea;--ld17:#a9c6ea;--ld18:#9cc3f0;--ld19:#6f8199}}:root[data-theme=dark]{--ld0:#0a1626;--ld1:#e9f0f7;--ld2:#a3b3c6;--ld3:#1f3555;--ld4:#10223a;--ld5:#0f1f36;--ld6:#1f4a7a;--ld7:#2a5a8f;--ld8:#081525;--ld9:#5db5ad;--ld10:#7cc9c1;--ld11:#12312f;--ld12:#f0c36a;--ld13:#3a2c0c;--ld14:#8ea3bd;--ld15:#1b3150;--ld16:#a9c6ea;--ld17:#a9c6ea;--ld18:#9cc3f0;--ld19:#6f8199}:root[data-theme=light]{--ld0:#ffffff;--ld1:#0f1f33;--ld2:#53647a;--ld3:#e1e7ee;--ld4:#f4f7fa;--ld5:#ffffff;--ld6:#0f2a4a;--ld7:#163a64;--ld8:#0f2a4a;--ld9:#2b847e;--ld10:#22706b;--ld11:#e4f2f0;--ld12:#8a5a00;--ld13:#fff4dc;--ld14:#7b8ea6;--ld15:#e6eef8;--ld16:#2d5486;--ld17:#1d4478;--ld18:#0f2a4a;--ld19:#9aa9bb}</style>
 </head>
 <body>
 <button class="skip" id="skip">Skip to content</button>
